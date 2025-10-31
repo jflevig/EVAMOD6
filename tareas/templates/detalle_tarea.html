@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Tarea{% endblock %}
+
+{% block content %}
+{% if tarea %}
+<h1>{{ tarea.titulo }}</h1>
+
+<p>{{ tarea.descripcion }}</p>
+<p>{{ tarea.usuario }}</p>
+
+{% else %}
+<p>{{ error }}</p>
+{% endif %}
+{% endblock %}

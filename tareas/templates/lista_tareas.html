@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Tareas{% endblock %}
+
+{% block content %}
+<h1>Lista de Tareas</h1>
+
+<a href="{% url 'agregar_tarea' %}" class="btn btn-success mt-2 mb-4"> + Crear Nueva Tarea</a>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Tarea</th>
+            <th>Eliminar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tarea in tareas %}
+        <tr>
+            <td><a class="link-dark link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="{% url 'detalle_tarea' tarea.titulo %}">{{ tarea.titulo }}</a></td>
+            <td><a href="{% url 'eliminar_tarea' tarea.titulo %}" title="Eliminar"><i class="fa-solid fa-trash text-danger"></i></a></td>
+            {% endfor %} 
+        </tr>
+    </tbody>
+
+</table>
+
+{% endblock %}
